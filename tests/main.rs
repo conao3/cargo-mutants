@@ -343,6 +343,46 @@ fn integration_test_source_is_not_mutated() {
 }
 
 #[test]
+fn github_job_summary_lists_missed_mutants_in_factorial() {
+    let tmp_src_dir = copy_of_testdata("factorial");
+    let summary_dir = tempdir().unwrap();
+    let summary_path = summary_dir.path().join("summary.md");
+
+    run()
+        .arg("mutants")
+        .arg("--no-shuffle")
+        .arg("--no-times")
+        .arg("--annotations=github")
+        .arg("-d")
+        .arg(tmp_src_dir.path())
+        .env("GITHUB_STEP_SUMMARY", &summary_path)
+        .assert()
+        .code(2);
+
+    assert_snapshot!(read_to_string(&summary_path).unwrap());
+}
+
+#[test]
+fn github_job_summary_is_not_written_with_annotations_none() {
+    let tmp_src_dir = copy_of_testdata("factorial");
+    let summary_dir = tempdir().unwrap();
+    let summary_path = summary_dir.path().join("summary.md");
+
+    run()
+        .arg("mutants")
+        .arg("--no-shuffle")
+        .arg("--no-times")
+        .arg("--annotations=none")
+        .arg("-d")
+        .arg(tmp_src_dir.path())
+        .env("GITHUB_STEP_SUMMARY", &summary_path)
+        .assert()
+        .code(2);
+
+    assert!(!summary_path.exists());
+}
+
+#[test]
 fn uncaught_mutant_in_factorial() {
     let tmp_src_dir = copy_of_testdata("factorial");
 

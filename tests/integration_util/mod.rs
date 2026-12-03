@@ -20,6 +20,7 @@ pub fn run() -> assert_cmd::Command {
     // as reasonably possible.
     //
     // Also strip GITHUB_ACTION to avoid automatically emitting github annotations,
+    // and GITHUB_STEP_SUMMARY to avoid writing into the summary of the job running the tests,
     // so that tests are more hermetic and reproducible between local and CI.
     env::vars()
         .map(|(k, _v)| k)
@@ -29,6 +30,7 @@ pub fn run() -> assert_cmd::Command {
                 || k == "NOCOLOR"
                 || k == "CARGO_TERM_COLOR"
                 || k == "GITHUB_ACTION"
+                || k == "GITHUB_STEP_SUMMARY"
         })
         .for_each(|k| {
             cmd.env_remove(k);

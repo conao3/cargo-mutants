@@ -118,6 +118,12 @@ pub fn test_mutants(
         .expect("final unlock mutants queue");
     console.lab_finished(&output_dir.lab_outcome, start_time, options);
     let lab_outcome = output_dir.finish()?;
+    if let Err(err) = options.annotations.write_job_summary(
+        &lab_outcome,
+        &lab_outcome.summary_string(start_time, options),
+    ) {
+        warn!("{err:#}");
+    }
     if lab_outcome.total_mutants == 0 {
         // This should be unreachable as we also bail out before copying
         // the tree if no mutants are generated.

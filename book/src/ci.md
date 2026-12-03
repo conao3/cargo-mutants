@@ -34,3 +34,9 @@ The workflow used by cargo-mutants on itself can be seen at
 cargo-mutants will emit GitHub Actions structured annotations when it detects that it's running within an action. (Specifically, when `$GITHUB_ACTION` is set.)
 
 This behavior can be forced on with the `--annotations=github` option, or off with `--annotations=none`.
+
+## Job summary
+
+When annotations are enabled and `$GITHUB_STEP_SUMMARY` is set, as it is in every GitHub Actions step, cargo-mutants appends a Markdown summary to the [job summary](https://docs.github.com/en/actions/reference/workflow-commands-for-github-actions#adding-a-job-summary): the overall result, followed by the missed mutants and the mutants that timed out, in source order. The summary is shown on the run's page, so the missed mutants can be read without downloading `mutants.out`.
+
+`--annotations=none` turns off the job summary along with the annotations.

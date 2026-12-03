@@ -1,0 +1,15 @@
+---
+source: tests/main.rs
+expression: read_to_string(&summary_path).unwrap()
+
+---
+## cargo-mutants
+
+5 mutants tested: 1 missed, 4 caught
+
+### Missed mutants
+
+```text
+src/bin/factorial.rs:2:5: replace main with ()
+```
+
